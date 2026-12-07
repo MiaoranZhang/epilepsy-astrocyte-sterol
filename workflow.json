@@ -1,0 +1,381 @@
+{
+  "project": "analysis_astro_lipid_perturb_v1_20260914",
+  "stages": [
+    {
+      "id": "bulk",
+      "panels": "Fig. 1A–C",
+      "scripts": [
+        "1_01_rerun_GSE241219_metabolism.R",
+        "1_02_bulk_lipid_synthesis_72h_vs_control.R",
+        "1_03_72h_down_lipid_gene_boxplots.R",
+        "1_04_final_nine_gene_boxplot_layout.R"
+      ],
+      "inputs": [
+        "geo/GSE241219/suppl/GSE241219_exprMatrix.tsv.gz",
+        "analysis_v2_20260911/datasets/GSE241219/tables/feature_annotation.tsv",
+        "metadata/pilot/sample_maps/GSE241219_sample_map.tsv",
+        "resources/gene_sets/MSigDB_2026.1.Mm_mouse/*_native_mouse.tsv.gz",
+        "analysis_astro_lipid_perturb_v1_20260914/96_bulk_astro_six_concordant_gene_boxplots_20261012/tables/0[46]*.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/94_bulk_lipid_synthesis_72h_vs_control_20261012/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/97_final_nine_gene_boxplot_layout_20261012/figures/01*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "atlas",
+      "panels": "Fig. 2A–D",
+      "scripts": [
+        "2_01_Dryad_GSE306031_rerender_low_saturation_umaps.R",
+        "2_02_Dryad_GSE306031_rerender_vector_dotplots.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/tables/umap_coordinates_and_labels.csv.gz",
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/tables/annotation_marker_inventory.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/tables/cluster_marker_scores_and_labels.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/tables/0[45]_annotation_DotPlot_by_*_plot_data.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/figures/0[1-5]*.pdf"
+      ],
+      "dirs": [
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/figures",
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/qa"
+      ]
+    },
+    {
+      "id": "atlas_qc",
+      "panels": "Supplementary Fig. 1A–C",
+      "scripts": [
+        "2_03_QC_violin_combined_Morandi.R",
+        "2_04_celltype_composition_compare.R",
+        "2_05_independent_dataset_UMAP.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/13_integrated_seurat_20260920/tables/cell_metadata_before_after_qc.csv.gz",
+        "analysis_astro_lipid_perturb_v1_20260914/19_Dryad_GSE306031_integrated_20260925/tables/umap_coordinates_and_labels.csv.gz",
+        "analysis_astro_lipid_perturb_v1_20260914/99_two_dataset_celltypes_independent_UMAP_20261013/tables/0[12]_*.csv*",
+        "analysis_astro_lipid_perturb_v1_20260914/99_two_dataset_celltypes_independent_UMAP_20261013/tables/06_independent_UMAP_*_all_cells.csv.gz"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/98_QC_violin_combined_Morandi_20261013/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/99_two_dataset_celltypes_independent_UMAP_20261013/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "celltype_pathways",
+      "panels": "Fig. 2E",
+      "scripts": [
+        "3_01_KEGG10_celltype_disease_heatmap.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/definitions/KEGG_directional_and_full_gene_sets.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/43_author_composition_CAMERA26_20260930/tables/03_original_sample_manifest_40.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/101_KEGG10_celltype_disease_heatmap_20261013/tables/02_all_sample_celltype_scores.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/101_KEGG10_celltype_disease_heatmap_20261013/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "astrocyte_pooled",
+      "panels": "Fig. 2F–G, Fig. 3A",
+      "scripts": [
+        "3_02_fullKEGG10_pooled_case_control.R",
+        "3_03_fullKEGG10_grouped_forest.R",
+        "3_04_KEGG3_all26_related_modules.R",
+        "3_05_KEGG3_combined_grouped_forest.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/tables/KEGG_UCell_by_author_sample_primary.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/43_author_composition_CAMERA26_20260930/tables/03_original_sample_manifest_40.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/definitions/KEGG_directional_and_full_gene_sets.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/definitions/KEGG_full_gene_RNA_mapping.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/27_pooled_KEGG_case_control_20260929/pooled_ALL_models_statistics.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/definitions/directional_gene_definitions_and_mapping.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/100_fullKEGG10_pooled_case_control_20261013/tables/07_FULL10_all_models_statistics.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/158_FULL10_grouped_three_models_20261024/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/104_KEGG3_combined_grouped_forest_20261014/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/103_KEGG3_all26_related_modules_20261014/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "astrocyte_stages",
+      "panels": "Fig. 3B",
+      "scripts": [
+        "3_06_D09_D26_stage_case_control_boxplots.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/100_fullKEGG10_pooled_case_control_20261013/tables/03_independent_sample_scores_40.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/tables/animal_level_case_control_statistics_ALL.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/105_D09_D26_stage_case_control_boxplots_20261014/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "astrocyte_pseudobulk",
+      "panels": "Supplementary Fig. 2A–D",
+      "scripts": [
+        "3_07_D09_D26_GSEA_pathway_draw.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/107_D09_D26_GSEA_pathway_boxes_20261014/objects/verified_plot_inputs.rds"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/107_D09_D26_GSEA_pathway_boxes_20261014/figures/*.pdf"
+      ],
+      "dirs": [
+        "analysis_astro_lipid_perturb_v1_20260914/107_D09_D26_GSEA_pathway_boxes_20261014/figures",
+        "analysis_astro_lipid_perturb_v1_20260914/107_D09_D26_GSEA_pathway_boxes_20261014/tables",
+        "analysis_astro_lipid_perturb_v1_20260914/107_D09_D26_GSEA_pathway_boxes_20261014/qa",
+        "analysis_astro_lipid_perturb_v1_20260914/107_D09_D26_GSEA_pathway_boxes_20261014/logs"
+      ]
+    },
+    {
+      "id": "astrocyte_states",
+      "panels": "Fig. 3C, E–G, Supplementary Fig. 3C–D",
+      "scripts": [
+        "4_01_astro_RPCA_UMAP_DotPlot_apricot.R",
+        "4_02_astro_RPCA_DotPlot_single_row.R",
+        "4_03_astro_D09_D26_subcluster_comparison.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/objects/astrocytes_rpca_integrated.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/33_RPCA_three_lipid_pathways_20260930/tables/0[137]*.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/34_RPCA_three_lipid_pathways_pooled_20260930/tables/04_pooled_bidirectional_BH27_source_data.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/definitions/KEGG_directional_and_full_gene_sets.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/26_KEGG_directional_UCell_20260928/tables/KEGG_UCell_all_cell_scores.csv.gz",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/24_RPCA_top10_function_20260928/tables/RPCA_cluster_top10_features.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/24_RPCA_top10_function_20260928/tables/RPCA_cluster_candidate_function_annotations.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/109_astro_D09_D26_subcluster_comparison_20261014/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/108_astro_RPCA_UMAP_DotPlot_apricot_20261014/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "astrocyte_function",
+      "panels": "Supplementary Fig. 3A–B, E–H",
+      "scripts": [
+        "4_04_RPCA_CCA_astro_composition_bubbles.R",
+        "4_05_R2_identity_function_pooled.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/tables/*_umap_coordinates.csv.gz",
+        "analysis_astro_lipid_perturb_v1_20260914/116_R2_identity_function_evidence_20261015/tables/0[1256789]*.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/116_R2_identity_function_evidence_20261015/tables/10_program_robustness_effects.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/116_R2_identity_function_evidence_20261015/tables/12*_*.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/116_R2_identity_function_evidence_20261015/pooled_20261016/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "r2_dorothea",
+      "panels": "Fig. 3D, G and Fig. 4A–C",
+      "scripts": [
+        "5_01_R2_case_control_composition_Dorothea_draw.R",
+        "5_02_R2_all_TF_significant_labels.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/objects/verified_plot_inputs.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/tables/20_all_TF_overview_plot_source.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/figures/*.pdf"
+      ],
+      "dirs": [
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/figures",
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/qa",
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/logs"
+      ]
+    },
+    {
+      "id": "r2_signed",
+      "panels": "Fig. 4D",
+      "scripts": [
+        "5_03_R2_shared_network.py",
+        "5_04_R2_shared_network_draw.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/111_R2_virtual_perturbation_KO_OE_20261015/input/*",
+        "analysis_astro_lipid_perturb_v1_20260914/111_R2_virtual_perturbation_KO_OE_20261015/tables/0[348]*.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/114_R2_shared_network_KO_OE_20261015/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "r2_virtual_ko",
+      "panels": "Fig. 4E–F",
+      "scripts": [
+        "5_05_R2_single_KO_focus.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/118_R2_scTenifoldKnk_single_double_KO_20261016/tables/0[256]*.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/118_R2_scTenifoldKnk_single_double_KO_20261016/qa/all_gene_numerical_floor_audit.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/118_R2_scTenifoldKnk_single_double_KO_20261016/single_KO_focus_20261016/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "yy1",
+      "panels": "Fig. 4G–J",
+      "scripts": [
+        "6_01_YY1_evidence_figures.R",
+        "6_02_YY1_scatter_network_revision.R",
+        "6_03_YY1_exploratory_forest.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/132_YY1_neuron_and_R2_evidence_20261018/objects/evidence_plot_data.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/132_YY1_neuron_and_R2_evidence_20261018/tables/0[689]_*.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/132_YY1_neuron_and_R2_evidence_20261018/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/133_YY1_c_d_visual_revision_20261018/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/134_YY1_exploratory_rawP_display_20261018/figures/*.pdf"
+      ],
+      "dirs": [
+        "analysis_astro_lipid_perturb_v1_20260914/132_YY1_neuron_and_R2_evidence_20261018/figures",
+        "analysis_astro_lipid_perturb_v1_20260914/132_YY1_neuron_and_R2_evidence_20261018/qa"
+      ]
+    },
+    {
+      "id": "chromatin",
+      "panels": "Fig. 4K–L",
+      "scripts": [
+        "6_04_YY1_maintext_KL.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/183_YY1_Srebf2_genome_browser_20261031/tables/all_11_regions_with_published_YY1_overlap.tsv",
+        "analysis_astro_lipid_perturb_v1_20260914/183_YY1_Srebf2_genome_browser_20261031/tables/Srebf2_RefSeq_NM_033218.2_mm39.tsv",
+        "analysis_astro_lipid_perturb_v1_20260914/183_YY1_Srebf2_genome_browser_20261031/tables/YY1_GFP_promoter_mm39_fragment_CPM.tsv",
+        "analysis_astro_lipid_perturb_v1_20260914/183_YY1_Srebf2_genome_browser_20261031/tables/published_YY1_peaks_full_locus_mm39.tsv",
+        "analysis_astro_lipid_perturb_v1_20260914/184_YY1_Srebf2_local_chromatin_20261031/tables/1[13]_ENCODE_*.tsv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/194_YY1_maintext_KL_20261102/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "lipid_proxies",
+      "panels": "Fig. 5A–B",
+      "scripts": [
+        "7_01_R2_outgoing_mediator_restyle.R",
+        "7_02_R2_outgoing_lipid_radial.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/135_R2_lipid_communication_audit_20261018/objects/lipid_communication_audit.rds"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/169_R2_outgoing_lipid_radial_20261026/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/136_R2_outgoing_lipid_mediator_restyle_20261019/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "neuron_programs",
+      "panels": "Fig. 5C–D",
+      "scripts": [
+        "7_04_Figure5CD_exact31.R",
+        "7_05_Figure5CD_draw.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/110_R2_case_control_composition_Dorothea_20261014/objects/R2_verified_31_animal_pseudobulk.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/22_astro_nonharmony_methods_20260927/29_astro_lipid_followup_20260929/objects/reference_all_celltype_animal_pseudobulk.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/tables/01_R2_predictors_and_author_sample_registry.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/147_R2_neuronal_program_visualization_20261019/tables/01_four_requested_effects.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/79_IGF1_SREBF2_mechanistic_closure_20261006/data/mmu0472[014].txt"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/197_Figure5CD_exact31_20261105/tables/02_four_primary_associations_exact31.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/197_Figure5CD_exact31_20261105/figures/*.pdf"
+      ],
+      "dirs": []
+    },
+    {
+      "id": "neuron_transcriptome",
+      "panels": "Fig. 5E–F",
+      "scripts": [
+        "7_06_R2_neuron_unbiased_draw.R",
+        "7_07_R2_function_heatmap_landscape.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/objects/*_full_analysis.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/objects/combined_results.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/tables/1[78]_*.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/ANALYSIS_COMPLETE.txt"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/171_R2_function_heatmap_landscape_20261027/figures/*.pdf"
+      ],
+      "dirs": [
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/figures",
+        "analysis_astro_lipid_perturb_v1_20260914/170_R2_neuron_genomewide_association_20261027/qa"
+      ]
+    },
+    {
+      "id": "cellchat",
+      "panels": "Supplementary Fig. 4A–B",
+      "scripts": [
+        "7_08_R2_CellChat_pooled_microglia_draw.R",
+        "7_09_R2_FGF_case_control_strength.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/146_R2_CellChat_pooled_microglia_20261019/objects/plot_summary.rds",
+        "analysis_astro_lipid_perturb_v1_20260914/120_R2_CellChat_incoming_outgoing_20261017/tables/0[27]_*.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/120_R2_CellChat_incoming_outgoing_20261017/tables/1[12]_*.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/73_CellChat_M0_M7_to_R2_20261006/objects/CellChat_*_complete.rds"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/146_R2_CellChat_pooled_microglia_20261019/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/148_R2_FGF_case_control_strength_20261019/figures/*.pdf"
+      ],
+      "dirs": [
+        "analysis_astro_lipid_perturb_v1_20260914/146_R2_CellChat_pooled_microglia_20261019/figures",
+        "analysis_astro_lipid_perturb_v1_20260914/146_R2_CellChat_pooled_microglia_20261019/qa",
+        "analysis_astro_lipid_perturb_v1_20260914/146_R2_CellChat_pooled_microglia_20261019/tables",
+        "analysis_astro_lipid_perturb_v1_20260914/146_R2_CellChat_pooled_microglia_20261019/scripts"
+      ]
+    },
+    {
+      "id": "human_genetics",
+      "panels": "Fig. 5G",
+      "scripts": [
+        "8_01_mr_figure5g.R",
+        "8_02_SREBF2_epilepsy_PanUKBB_forest.R"
+      ],
+      "inputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/144_BrainSeq_SREBF2_multiSNP_MR_20261019/tables/08_all21_multiSNP_results.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/149_SREBF2_multicohort_lipid_MR_20261019/tables/03_all_planned_MR_results_and_unavailable_slots.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/144_BrainSeq_SREBF2_multiSNP_MR_20261019/tables/10_every_SNP_used_and_single_ratios.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/144_BrainSeq_SREBF2_multiSNP_MR_20261019/tables/04_allele_signed_EUR_LD.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/149_SREBF2_multicohort_lipid_MR_20261019/tables/07_every_SNP_and_allele_alignment.csv",
+        "analysis_astro_lipid_perturb_v1_20260914/138_SREBF_epilepsy_expansion_20261019/tables/02_EUR_candidate_LD.csv"
+      ],
+      "outputs": [
+        "analysis_astro_lipid_perturb_v1_20260914/150_SREBF2_epilepsy_PanUKBB_forest_20261020/figures/*.pdf",
+        "analysis_astro_lipid_perturb_v1_20260914/150_SREBF2_epilepsy_PanUKBB_forest_20261020/tables/03_recomputed_GLS_IVW.csv"
+      ],
+      "dirs": []
+    }
+  ],
+  "support": [
+    "7_03_support_R2_composition_withinstate_downstream.R"
+  ]
+}

@@ -1,0 +1,15 @@
+resource	identifier	url	use
+GEO	GSE241219	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241219	Mouse CA1 bulk RNA-seq
+Dryad	10.5061/dryad.kprr4xhg7	https://doi.org/10.5061/dryad.kprr4xhg7	Mouse hippocampal snRNA-seq at 4 days
+GEO	GSE306031	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306031	Mouse hippocampal snRNA-seq at 3 and 6 weeks
+GEO	GSE208742; GSM8242619	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8242619	Mouse astrocyte GFP-control YY1 CUT&RUN
+ENCODE	ENCSR000AOU	https://www.encodeproject.org/experiments/ENCSR000AOU/	Human NH-A astrocyte H3K4me3
+ENCODE	ENCSR000AOQ	https://www.encodeproject.org/experiments/ENCSR000AOQ/	Human NH-A astrocyte H3K27ac
+eQTL Catalogue	QTD000051	https://www.ebi.ac.uk/eqtl/	BrainSeq bulk DLPFC cis-eQTL
+SingleBrain	10.5281/zenodo.14908182	https://doi.org/10.5281/zenodo.14908182	Ast1 cis-eQTL summary statistics
+ILAE	10.1038/s41588-023-01485-w	https://www.epigad.org/	All epilepsy and lesion-negative focal epilepsy GWAS
+Pan-UK Biobank	30690; 30760	https://pan.ukbb.broadinstitute.org/downloads/	European-ancestry total and HDL cholesterol summary statistics
+1000 Genomes Project	Phase 3 EUR	https://www.internationalgenome.org/data	Reference genotypes for linkage disequilibrium
+Mouse MSigDB	2026.1.Mm	https://www.gsea-msigdb.org/gsea/msigdb/mouse/collections.jsp	Mouse GO and Reactome gene sets
+KEGG	mmu00100; mmu00900	https://www.kegg.jp/	Reference pathways for D09 and D26 and other pathway definitions
+OmniPath	DoRothEA; CollecTRI	https://omnipathdb.org/	Signed regulatory interactions

@@ -1,0 +1,9 @@
+/inputs/
+/runs/
+/renv/library/
+/renv/staging/
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.DS_Store

@@ -1,0 +1,20 @@
+package	version	source
+DESeq2	1.46.0	Bioconductor 3.20
+fgsea	1.32.4	Bioconductor 3.20
+BiocParallel	1.40.1	Bioconductor 3.20
+edgeR	4.4.2	Bioconductor 3.20
+limma	3.62.2	Bioconductor 3.20
+UCell	2.10.1	Bioconductor 3.20
+Seurat	4.4.0	CRAN archive
+SeuratObject	4.1.4	CRAN archive
+Matrix	1.7.1	CRAN archive
+data.table	1.18.6.1	Recorded in the analysis environment
+ggplot2	4.0.3	CRAN
+ggrepel	0.9.6	CRAN
+patchwork	1.3.2	CRAN
+jsonlite	2.0.0	CRAN
+R.utils	2.13.0	CRAN
+systemfonts	1.1.0	Used in the original plot environment
+systemfonts	1.3.2	Required by the CellChat environment
+uwot	0.2.2	CRAN
+CellChat	2.2.0.9001	jinworks/CellChat@75253cd0c9e68410e6e721a6d3a0419a1d7e358f
